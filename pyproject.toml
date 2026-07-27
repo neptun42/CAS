@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cas-payments"
+version = "1.0.0"
+description = "C.A.S — Crypto And Stars: open-source payment system for Telegram bots"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "C.A.S Contributors"}]
+keywords = ["telegram", "crypto", "stars", "payments", "bot", "cryptobot"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "aiohttp>=3.9,<4",
+    "pydantic>=2.5,<3",
+    "aiogram>=3.7,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "aioresponses>=0.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/cas-payments/CAS"
+Repository = "https://github.com/cas-payments/CAS"
+
+[tool.setuptools.packages.find]
+include = ["cas*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
